@@ -1,0 +1,105 @@
+{
+  "snapshot": "2026-12-28",
+  "prior_date": "2025-12-28",
+  "current": {
+    "gross_revenue": {
+      "v": 1511388.0088862902,
+      "n": null
+    },
+    "sr_fulfillment": {
+      "v": 0.0,
+      "n": null
+    },
+    "active_talents": {
+      "v": 203.0,
+      "n": null
+    },
+    "suppliers_with_engagements": {
+      "v": 10.0,
+      "n": null
+    },
+    "active_suppliers": {
+      "v": 104.0,
+      "n": null
+    },
+    "active_suppliers_with_activity": {
+      "v": 33.0,
+      "n": null
+    },
+    "total_active_engagements": {
+      "v": 12.0,
+      "n": null
+    },
+    "new_talent_approvals": {
+      "v": 62.0,
+      "n": null
+    },
+    "total_suppliers": {
+      "v": 428.0,
+      "n": null
+    },
+    "onboarding_cycle_days": {
+      "v": 49.0,
+      "n": 11
+    },
+    "talent_lifecycle_days": {
+      "v": 19.0,
+      "n": 62
+    },
+    "non_sr_fulfillment": {
+      "v": 12.0,
+      "n": null
+    }
+  },
+  "prior": {
+    "sr_fulfillment": {
+      "v": 0.0,
+      "n": null
+    },
+    "gross_revenue": {
+      "v": 1162480.394011438,
+      "n": null
+    },
+    "new_talent_approvals": {
+      "v": 16.0,
+      "n": null
+    },
+    "total_active_engagements": {
+      "v": 7.0,
+      "n": null
+    },
+    "onboarding_cycle_days": {
+      "v": 225.0,
+      "n": 10
+    },
+    "active_talents": {
+      "v": 142.0,
+      "n": null
+    },
+    "suppliers_with_engagements": {
+      "v": 6.0,
+      "n": null
+    },
+    "active_suppliers": {
+      "v": 91.0,
+      "n": null
+    },
+    "active_suppliers_with_activity": {
+      "v": 26.0,
+      "n": null
+    },
+    "total_suppliers": {
+      "v": 413.0,
+      "n": null
+    },
+    "talent_lifecycle_days": {
+      "v": 22.0,
+      "n": 16
+    },
+    "non_sr_fulfillment": {
+      "v": 7.0,
+      "n": null
+    }
+  },
+  "generated_at": "2026-12-29T14:21:31+00:00"
+}

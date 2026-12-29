@@ -1,0 +1,17 @@
+{
+  "_comment": "Targets per calendar year. If the snapshot year has no entry, the latest earlier year is used and the card says which year's target it is. Add a \"2027\" block to set new targets.",
+  "2026": {
+    "total_suppliers": 489,
+    "active_suppliers": 175,
+    "active_suppliers_with_activity": 88,
+    "suppliers_with_engagements": 53,
+    "onboarding_cycle_days": 15,
+    "active_talents": 889,
+    "new_talent_approvals": 749,
+    "talent_lifecycle_days": 15,
+    "sr_fulfillment": 20,
+    "non_sr_fulfillment": 33,
+    "total_active_engagements": 53,
+    "gross_revenue": 5255000
+  }
+}

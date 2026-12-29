@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TSP Macro Dashboard — Slide View</title>
+<style>
+  :root {
+    --ink: #262D3D;
+    --ink-secondary: #49526A;
+    --surface-page: #EBECED;
+    --surface-card: #ffffff;
+    --tint: #B6D8FF;
+
+    --supplier: #0F256E;
+    --talent: #183A9E;
+    --fulfillment: #204ECF;
+
+    --good-bg: #E3F6ED;  --good-text: #0E6B48;
+    --bad-bg: #FBE9E7;   --bad-text: #C0392B;
+    --flat-bg: #EBECED;  --flat-text: #49526A;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--surface-page); color: var(--ink);
+  }
+  .titlebar {
+    background: linear-gradient(120deg, var(--ink) 0%, var(--supplier) 100%);
+    color: #fff; padding: 26px 32px 22px; text-align: center;
+  }
+  .titlebar h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: .03em; }
+  .titlebar .sub { font-size: 18px; color: var(--tint); }
+  .titlebar .sub2 { font-size: 15px; opacity: .85; margin-top: 7px; }
+  .titlebar a { color: #fff; }
+
+  .wrap { padding: 22px 36px 0; }
+
+  .section { margin-top: 22px; border-radius: 14px; padding: 16px 20px 20px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+  .section-title {
+    font-size: 19px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
+    padding: 7px 18px; border-radius: 7px; color: #fff;
+  }
+  .section-sub { font-size: 16px; color: var(--ink-secondary); }
+
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .cards.talent { grid-template-columns: repeat(3, 1fr); }
+  .cards.fulfillment { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--surface-card); border-radius: 10px; padding: 16px 18px;
+    border-top: 5px solid var(--cat-color, var(--ink));
+    box-shadow: 0 2px 6px rgba(15,37,110,.1);
+  }
+  .card .kpi-name {
+    font-size: 15px; font-weight: 800; color: var(--cat-color, var(--ink)); margin-bottom: 10px;
+    min-height: 40px; line-height: 1.25; text-transform: uppercase; letter-spacing: .01em;
+  }
+  .value-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .value { font-size: 36px; font-weight: 800; color: var(--ink); }
+  .growth { font-size: 15px; font-weight: 700; padding: 3px 11px; border-radius: 13px; white-space: nowrap; }
+  .growth.good { background: var(--good-bg); color: var(--good-text); }
+  .growth.bad  { background: var(--bad-bg);  color: var(--bad-text); }
+  .growth.na   { background: var(--flat-bg); color: #9aa0ab; }
+
+  .compare-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 15px; }
+  .compare-label { color: var(--ink-secondary); white-space: nowrap; font-weight: 700; }
+  .compare-prior { color: #8890a0; font-size: 14px; margin-top: 3px; }
+
+  .target-row { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .target-track { flex: 1; height: 11px; border-radius: 5px; background: var(--tint); opacity: .45; overflow: hidden; }
+  .target-fill { height: 100%; border-radius: 5px; background: var(--good-text); }
+  .target-value { font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .target-caption { font-size: 13px; color: #b3b8c0; margin-top: 3px; font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <h1>TALENT SUPPLIER PROGRAM — MACRO DASHBOARD</h1>
+  <div class="sub">Supplier · Talent · Job Fulfillment · Snapshot as of {{SNAPSHOT}} · Year-to-Date {{YEAR}} vs. Year-to-Date {{PRIOR_YEAR}}</div>
+  <div class="sub2">Targets defined to achieve the $5,255,000 revenue potential by fulfilling 25% of 2025 jobs closed without a hire due to lack of talent — <a href="https://docs.google.com/presentation/d/1XFdHu241HRlqY3vboWRY6LV9NFQnP6l_Rt7K6jaK9GQ/edit?slide=id.g3f5fa28e85f_0_8#slide=id.g3f5fa28e85f_0_8">see full rationale</a></div>
+</div>
+
+<div class="wrap">
+
+<div class="section" style="background:#CACFDF">
+  <div class="section-head">
+    <div class="section-title" style="background:var(--supplier)">Supplier</div>
+    <div class="section-sub">Pipeline stock, status mix, and activity health of the supplier base</div>
+  </div>
+  <div class="cards">
+{{CARDS:supplier}}
+
+  </div>
+</div>
+
+<div class="section" style="background:#CCD4EA">
+  <div class="section-head">
+    <div class="section-title" style="background:var(--talent)">Talent</div>
+    <div class="section-sub">Candidates sourced through the supplier network, by status and pipeline speed</div>
+  </div>
+  <div class="cards talent">
+{{CARDS:talent}}
+
+  </div>
+</div>
+
+<div class="section" style="background:#CED8F4">
+  <div class="section-head">
+    <div class="section-title" style="background:var(--fulfillment)">Job Fulfillment</div>
+    <div class="section-sub">Engagements, placements, and revenue generated through the supplier network</div>
+  </div>
+  <div class="cards fulfillment">
+{{CARDS:fulfillment}}
+
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
